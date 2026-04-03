@@ -5,7 +5,17 @@ import { useDispatch, useSelector } from "react-redux";
 import { Navigate, Outlet, Route, Routes, useLocation } from "react-router-dom";
 import { Toaster } from "sonner";
 import { Navbar, Sidebar } from "./components";
-import { Dashboard, Login, TaskDetail, Tasks, Trash, Users } from "./pages";
+import { useTheme } from "./context/ThemeContext";
+import {
+  Dashboard,
+  HomePage,
+  Login,
+  SignUp,
+  TaskDetail,
+  Tasks,
+  Trash,
+  Users,
+} from "./pages";
 import { setOpenSidebar } from "./redux/slices/authSlice";
 
 function Layout() {
@@ -13,7 +23,7 @@ function Layout() {
   const location = useLocation();
 
   return user ? (
-    <div className='w-full h-screen flex flex-col md:flex-row'>
+    <div className='w-full h-screen flex flex-col md:flex-row bg-[#f3f4f6] dark:bg-[#0d0d0df4]'>
       <div className='w-1/5 h-screen bg-white dark:bg-[#1f1f1f] sticky top-0 hidden md:block'>
         <Sidebar />
       </div>
@@ -48,11 +58,11 @@ const MobileSidebar = () => {
         show={isSidebarOpen}
         as={Fragment}
         enter='transition-opacity duration-700'
-        enterFrom='opacity-x-10'
-        enterTo='opacity-x-100'
+        enterFrom='opacity-0'
+        enterTo='opacity-100'
         leave='transition-opacity duration-700'
-        leaveFrom='opacity-x-100'
-        leaveTo='opacity-x-0'
+        leaveFrom='opacity-100'
+        leaveTo='opacity-0'
       >
         {(ref) => (
           <div
@@ -83,27 +93,27 @@ const MobileSidebar = () => {
 };
 
 const App = () => {
-  const theme = "light";
+  const { theme } = useTheme();
 
   return (
-    <main className={theme}>
-      <div className='w-full min-h-screen bg-[#f3f4f6] dark:bg-[#0d0d0df4]'>
-        <Routes>
-          <Route element={<Layout />}>
-            <Route index psth='/' element={<Navigate to='/dashboard' />} />
-            <Route path='/dashboard' element={<Dashboard />} />
-            <Route path='/tasks' element={<Tasks />} />
-            <Route path='/completed/:status?' element={<Tasks />} />
-            <Route path='/in-progress/:status?' element={<Tasks />} />
-            <Route path='/todo/:status?' element={<Tasks />} />
-            <Route path='/trashed' element={<Trash />} />
-            <Route path='/task/:id' element={<TaskDetail />} />
-            <Route path='/team' element={<Users />} />
-          </Route>
+    <main className={`${theme} w-full min-h-screen`}>
+      <Routes>
+        <Route path='/' element={<HomePage />} />
 
-          <Route path='/log-in' element={<Login />} />
-        </Routes>
-      </div>
+        <Route element={<Layout />}>
+          <Route path='/dashboard' element={<Dashboard />} />
+          <Route path='/tasks' element={<Tasks />} />
+          <Route path='/completed/:status?' element={<Tasks />} />
+          <Route path='/in-progress/:status?' element={<Tasks />} />
+          <Route path='/todo/:status?' element={<Tasks />} />
+          <Route path='/trashed' element={<Trash />} />
+          <Route path='/task/:id' element={<TaskDetail />} />
+          <Route path='/team' element={<Users />} />
+        </Route>
+
+        <Route path='/log-in' element={<Login />} />
+        <Route path='/sign-up' element={<SignUp />} />
+      </Routes>
 
       <Toaster richColors position='top-center' />
     </main>

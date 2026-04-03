@@ -80,10 +80,13 @@ const Sidebar = () => {
 
   return (
     <div className='w-full h-full flex flex-col gap-6 p-5'>
-      <h1 className='flex gap-1 items-center'>
-        <p className='bg-blue-600 p-2 rounded-full'>
-          <MdOutlineAddTask className='text-white text-2xl font-black' />
-        </p>
+      <h1 className='flex gap-2 items-center'>
+        <img
+          src='https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSRVO-O5epUSvXueGJb8lo2d2rJ5FsznjP2vQ&s'
+          alt='Taskify logo'
+          className='w-10 h-10 rounded-full object-cover border border-blue-200/40 shadow-md'
+          loading='lazy'
+        />
         <span className='text-2xl font-bold text-black dark:text-white'>
           Taskify
         </span>
