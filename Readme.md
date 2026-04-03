@@ -134,7 +134,8 @@ Taskify addresses this need by:
 
 ### 🔹 Dashboard
 
-![Dashboard Screenshot](./screenshots/dashboard.png)
+![Dashboard Screenshot]<img width="1918" height="836" alt="image" src="https://github.com/user-attachments/assets/beb8d39c-b28e-4e46-9f78-e67f83ffaeed" />
+
 
 ### 🔹 Task Management
 
@@ -142,7 +143,9 @@ Taskify addresses this need by:
 
 ### 🔹 Login Page
 
-![Login Screenshot](./screenshots/login.png)
+<img width="1589" height="728" alt="image" src="https://github.com/user-attachments/assets/059fa3a4-8f50-47fc-9e74-4ccfb8cc5c3b" /><img width="1653" height="753" alt="image" src="https://github.com/user-attachments/assets/1e8b6829-4038-48b3-9c3b-1c0352a0cb24" />
+
+
 
 👉 Create a folder named **`screenshots/`** and add images inside it.
 
